@@ -1,0 +1,998 @@
+/**
+ * Bobaland: Chunyang Roll - Styles
+ * 
+ * Design System:
+ * - Warm tea browns, creamy milk tones
+ * - Rounded, pillowy shapes
+ * - Neon accents for portals/special elements
+ * - Menu board / sticker aesthetic
+ */
+
+/* ============================================
+   CSS Variables - Boba Color Palette
+   ============================================ */
+:root {
+    /* Primary Colors */
+    --tea-dark: #2D1810;
+    --tea-brown: #5C3D2E;
+    --tea-medium: #8B5E3C;
+    --tea-light: #C4956A;
+
+    /* Cream / Milk */
+    --cream: #FFF8E7;
+    --cream-dark: #F5E6D3;
+    --milk-tea: #E8D4B8;
+
+    /* Boba Pearls */
+    --pearl-dark: #1A0F0A;
+    --pearl-brown: #3D2317;
+    --pearl-highlight: #6B4423;
+
+    /* Accents */
+    --mint: #A8E6CF;
+    --pink: #FFB8B8;
+    --sky: #87CEEB;
+    --caramel: #DAA520;
+    --honey: #F4A460;
+
+    /* Neon / Portal */
+    --neon-pink: #FF69B4;
+    --neon-cyan: #00FFFF;
+    --neon-glow: rgba(0, 255, 255, 0.5);
+
+    /* UI Colors */
+    --success: #4CAF50;
+    --warning: #FF9800;
+    --danger: #F44336;
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px rgba(45, 24, 16, 0.2);
+    --shadow-hard: 0 6px 0 rgba(45, 24, 16, 0.3);
+
+    /* Fonts */
+    --font-display: 'Fredoka', cursive;
+    --font-body: 'Outfit', sans-serif;
+}
+
+/* ============================================
+   Reset & Base
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, var(--tea-dark) 0%, var(--tea-brown) 100%);
+    color: var(--cream);
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ============================================
+   Screens
+   ============================================ */
+.screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.95);
+}
+
+.screen-content {
+    text-align: center;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+}
+
+/* ============================================
+   Start Screen
+   ============================================ */
+.title-container {
+    margin-bottom: 2rem;
+}
+
+.game-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 12vw, 5rem);
+    font-weight: 700;
+    color: var(--cream);
+    text-shadow:
+        0 4px 0 var(--tea-brown),
+        0 8px 0 var(--tea-dark),
+        0 12px 30px rgba(0, 0, 0, 0.4);
+    letter-spacing: -0.02em;
+    animation: titleBounce 3s ease-in-out infinite;
+}
+
+.game-subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    font-weight: 500;
+    color: var(--honey);
+    text-shadow: 0 2px 0 var(--tea-dark);
+    margin-top: 0.5rem;
+}
+
+@keyframes titleBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.boba-cup-decoration {
+    width: 120px;
+    height: 160px;
+    margin: 1.5rem auto;
+    background: linear-gradient(to bottom, var(--cream) 0%, var(--milk-tea) 100%);
+    border-radius: 10px 10px 30px 30px;
+    position: relative;
+    box-shadow: var(--shadow-soft);
+    animation: cupFloat 4s ease-in-out infinite;
+}
+
+.boba-cup-decoration::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 130px;
+    height: 20px;
+    background: linear-gradient(to bottom, var(--tea-light), var(--tea-medium));
+    border-radius: 50%;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.boba-cup-decoration::after {
+    content: '';
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle at 30% 30%, var(--pearl-highlight), var(--pearl-dark));
+    border-radius: 50%;
+    box-shadow: inset 0 -5px 15px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes cupFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(2deg);
+    }
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+.big-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 2.5rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--tea-dark);
+    background: linear-gradient(to bottom, var(--honey) 0%, var(--caramel) 100%);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow:
+        0 6px 0 var(--tea-brown),
+        0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.15s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.big-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent);
+    border-radius: 50px 50px 0 0;
+}
+
+.big-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 0 var(--tea-brown),
+        0 14px 25px rgba(0, 0, 0, 0.35);
+}
+
+.big-button:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 2px 0 var(--tea-brown),
+        0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.big-button.pulse {
+    animation: buttonPulse 2s ease-in-out infinite;
+}
+
+@keyframes buttonPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.btn-icon {
+    font-size: 1.8rem;
+}
+
+.menu-button {
+    display: block;
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+    margin: 0.5rem 0;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--cream);
+    background: var(--tea-brown);
+    border: 3px solid var(--tea-medium);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.menu-button:hover {
+    background: var(--tea-medium);
+    transform: translateX(5px);
+}
+
+/* ============================================
+   Controls Info
+   ============================================ */
+.controls-info {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    padding: 1.2rem;
+    margin: 1.5rem 0;
+    backdrop-filter: blur(10px);
+}
+
+.controls-info h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--honey);
+    margin-bottom: 0.8rem;
+}
+
+.controls-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+}
+
+.control-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.key {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    background: var(--tea-dark);
+    border: 2px solid var(--tea-medium);
+    border-radius: 8px;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    color: var(--cream);
+    min-width: 2.5rem;
+    text-align: center;
+}
+
+/* ============================================
+   Prize Info
+   ============================================ */
+.prize-info {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--neon-pink) 0%, var(--pink) 100%);
+    border-radius: 15px;
+    margin-top: 1.5rem;
+    color: var(--tea-dark);
+    animation: prizeGlow 2s ease-in-out infinite alternate;
+}
+
+.prize-icon {
+    font-size: 2rem;
+}
+
+.prize-info p {
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+@keyframes prizeGlow {
+    from {
+        box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+    }
+
+    to {
+        box-shadow: 0 0 40px rgba(255, 105, 180, 0.8);
+    }
+}
+
+/* ============================================
+   Game Screen
+   ============================================ */
+#game-screen {
+    background: var(--tea-dark);
+}
+
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+/* ============================================
+   HUD
+   ============================================ */
+#hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1rem;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.hud-left,
+.hud-center,
+.hud-right {
+    pointer-events: auto;
+}
+
+.level-display {
+    display: flex;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    backdrop-filter: blur(5px);
+}
+
+#level-num {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--honey);
+}
+
+#level-name {
+    font-size: 0.8rem;
+    color: var(--cream);
+    opacity: 0.8;
+}
+
+/* Cup Meter */
+.cup-meter-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.cup-meter {
+    width: 50px;
+    height: 70px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+    border: 3px solid var(--cream);
+    border-radius: 5px 5px 15px 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cup-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 0%;
+    background: linear-gradient(to top, var(--pearl-dark) 0%, var(--tea-medium) 100%);
+    transition: height 0.5s ease;
+}
+
+.cup-shine {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.3), transparent);
+}
+
+#boba-count {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--cream);
+}
+
+/* Timer */
+.timer-display {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    backdrop-filter: blur(5px);
+}
+
+#timer {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--cream);
+}
+
+/* ============================================
+   Mobile Controls
+   ============================================ */
+#mobile-controls {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: none;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 1rem;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.mobile-btn {
+    width: 70px;
+    height: 70px;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-btn:active {
+    transform: scale(0.9);
+}
+
+.left-btn,
+.right-btn {
+    background: linear-gradient(to bottom, var(--tea-medium), var(--tea-brown));
+    color: var(--cream);
+    box-shadow: 0 4px 0 var(--tea-dark);
+}
+
+.hop-btn {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(to bottom, var(--honey), var(--caramel));
+    color: var(--tea-dark);
+    box-shadow: 0 6px 0 var(--tea-brown);
+    font-size: 2rem;
+}
+
+/* Show mobile controls on touch devices */
+@media (hover: none) and (pointer: coarse) {
+    #mobile-controls {
+        display: flex;
+    }
+
+    .controls-info {
+        display: none;
+    }
+}
+
+/* Also show mobile controls on narrow viewports for testing */
+@media (max-width: 768px) {
+    #mobile-controls {
+        display: flex;
+    }
+
+    .controls-info {
+        display: none;
+    }
+}
+
+/* ============================================
+   Overlays
+   ============================================ */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(45, 24, 16, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    transition: opacity 0.3s ease;
+}
+
+.overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.overlay-content {
+    text-align: center;
+    padding: 2rem;
+    background: var(--tea-brown);
+    border: 4px solid var(--tea-medium);
+    border-radius: 25px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: var(--shadow-soft);
+}
+
+.overlay-content h2 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--honey);
+    margin-bottom: 1.5rem;
+}
+
+/* Level Complete */
+.overlay-content.celebration {
+    animation: celebrationPop 0.5s ease;
+}
+
+@keyframes celebrationPop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.stars-container {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    animation: starsAppear 1s ease;
+}
+
+.stars-container .star {
+    display: inline-block;
+    animation: starPop 0.5s ease backwards;
+}
+
+.stars-container .star:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.stars-container .star:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.stars-container .star:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+@keyframes starPop {
+    0% {
+        transform: scale(0) rotate(-180deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.level-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 1.5rem 0;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--cream);
+    opacity: 0.7;
+}
+
+.stat-value {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--honey);
+}
+
+/* ============================================
+   Win Screen
+   ============================================ */
+.celebration-bg {
+    position: relative;
+}
+
+.confetti-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: confettiFall 3s ease-out infinite;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.win-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 8vw, 3rem);
+    color: var(--honey);
+    text-shadow: 0 4px 0 var(--tea-dark);
+    animation: winBounce 1s ease infinite;
+}
+
+@keyframes winBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.win-subtitle {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+}
+
+.final-stats {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    min-width: 80px;
+}
+
+.stat-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.3rem;
+}
+
+/* Prize Token Section */
+.prize-token-section {
+    background: linear-gradient(135deg, var(--neon-pink), var(--pink));
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    animation: prizeGlow 2s ease-in-out infinite alternate;
+}
+
+.prize-token-section h3 {
+    font-family: var(--font-display);
+    color: var(--tea-dark);
+    margin-bottom: 0.5rem;
+}
+
+.prize-instructions {
+    font-size: 0.9rem;
+    color: var(--tea-dark);
+    margin-bottom: 1rem;
+}
+
+.token-display {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+#prize-token {
+    width: 100%;
+    height: 60px;
+    padding: 0.5rem;
+    font-family: monospace;
+    font-size: 0.7rem;
+    background: var(--tea-dark);
+    color: var(--neon-cyan);
+    border: 2px solid var(--tea-brown);
+    border-radius: 10px;
+    resize: none;
+}
+
+.copy-btn {
+    padding: 0.6rem 1rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    background: var(--tea-dark);
+    color: var(--cream);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.copy-btn:hover {
+    background: var(--tea-brown);
+}
+
+.token-expiry {
+    font-size: 0.8rem;
+    color: var(--tea-dark);
+    margin-top: 0.5rem;
+}
+
+/* ============================================
+   Game Over Screen
+   ============================================ */
+.gameover-title {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: var(--danger);
+    text-shadow: 0 4px 0 var(--tea-dark);
+    margin-bottom: 1rem;
+}
+
+.gameover-message {
+    font-size: 1.2rem;
+    color: var(--cream);
+    margin-bottom: 2rem;
+}
+
+/* ============================================
+   Redeem Page Styles
+   ============================================ */
+.redeem-container {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2rem;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+}
+
+.redeem-input {
+    width: 100%;
+    height: 100px;
+    padding: 1rem;
+    font-family: monospace;
+    font-size: 0.8rem;
+    background: var(--tea-dark);
+    color: var(--cream);
+    border: 3px solid var(--tea-medium);
+    border-radius: 15px;
+    resize: none;
+    margin-bottom: 1rem;
+}
+
+.redeem-input:focus {
+    outline: none;
+    border-color: var(--honey);
+}
+
+.result-box {
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin-top: 1rem;
+    display: none;
+}
+
+.result-box.valid {
+    display: block;
+    background: linear-gradient(135deg, var(--success), #2E7D32);
+}
+
+.result-box.invalid {
+    display: block;
+    background: linear-gradient(135deg, var(--danger), #C62828);
+}
+
+.result-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.game-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin-top: 1rem;
+    text-align: left;
+}
+
+.stats-label {
+    opacity: 0.8;
+}
+
+/* ============================================
+   Responsive Adjustments
+   ============================================ */
+@media (max-width: 480px) {
+    .screen-content {
+        padding: 1rem;
+    }
+
+    .boba-cup-decoration {
+        width: 80px;
+        height: 110px;
+    }
+
+    .boba-cup-decoration::before {
+        width: 90px;
+        height: 15px;
+        top: -12px;
+    }
+
+    .boba-cup-decoration::after {
+        width: 50px;
+        height: 50px;
+        bottom: 15px;
+    }
+
+    .big-button {
+        padding: 0.8rem 2rem;
+        font-size: 1.2rem;
+    }
+
+    .final-stats {
+        gap: 0.5rem;
+    }
+
+    .stat-card {
+        padding: 0.7rem;
+        min-width: 70px;
+    }
+
+    .mobile-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+
+    .hop-btn {
+        width: 80px;
+        height: 80px;
+        font-size: 1.8rem;
+    }
+}
+
+/* ============================================
+   Animations for Game Elements
+   ============================================ */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Touch feedback for mobile */
+@media (hover: none) {
+    .big-button:active {
+        transform: scale(0.95) translateY(2px);
+    }
+}

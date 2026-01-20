@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bobaland: Chunyang Roll</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Roll through Bobaland and collect boba pearls to win a prize at Chunyang Boba, Stanford!">
+    <meta name="theme-color" content="#2D1810">
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen">
+        <div class="screen-content">
+            <div class="title-container">
+                <h1 class="game-title">Bobaland</h1>
+                <h2 class="game-subtitle">Chunyang Roll</h2>
+            </div>
+            
+            <div class="boba-cup-decoration"></div>
+            
+            <button id="play-btn" class="big-button pulse">
+                <span class="btn-icon">🧋</span>
+                <span>Play</span>
+            </button>
+            
+            <div class="controls-info">
+                <h3>How to Play</h3>
+                <div class="controls-grid">
+                    <div class="control-item">
+                        <span class="key">←→</span>
+                        <span>Roll</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">↑/Space</span>
+                        <span>Hop</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">R</span>
+                        <span>Restart</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">Esc</span>
+                        <span>Pause</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="prize-info">
+                <span class="prize-icon">🎁</span>
+                <p>Complete all levels to win a <strong>FREE PRIZE</strong> at Chunyang Boba!</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen hidden">
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- Game HUD -->
+        <div id="hud">
+            <div class="hud-left">
+                <div class="level-display">
+                    <span id="level-num">Level 1</span>
+                    <span id="level-name">Tea Garden</span>
+                </div>
+            </div>
+            <div class="hud-center">
+                <div class="cup-meter-container">
+                    <div class="cup-meter">
+                        <div id="cup-fill" class="cup-fill"></div>
+                        <div class="cup-shine"></div>
+                    </div>
+                    <span id="boba-count">0/10</span>
+                </div>
+            </div>
+            <div class="hud-right">
+                <div class="timer-display">
+                    <span id="timer">0:00</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Controls -->
+        <div id="mobile-controls">
+            <button id="mobile-left" class="mobile-btn left-btn">
+                <span>◀</span>
+            </button>
+            <button id="mobile-hop" class="mobile-btn hop-btn">
+                <span>↑</span>
+            </button>
+            <button id="mobile-right" class="mobile-btn right-btn">
+                <span>▶</span>
+            </button>
+        </div>
+        
+        <!-- Pause Menu -->
+        <div id="pause-menu" class="overlay hidden">
+            <div class="overlay-content">
+                <h2>Paused</h2>
+                <button id="resume-btn" class="menu-button">Resume</button>
+                <button id="restart-btn" class="menu-button">Restart Level</button>
+                <button id="quit-btn" class="menu-button">Quit to Menu</button>
+            </div>
+        </div>
+        
+        <!-- Level Complete Overlay -->
+        <div id="level-complete" class="overlay hidden">
+            <div class="overlay-content celebration">
+                <h2>Level Complete!</h2>
+                <div class="stars-container">
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                </div>
+                <div class="level-stats">
+                    <div class="stat">
+                        <span class="stat-label">Boba Collected</span>
+                        <span id="complete-boba" class="stat-value">0/10</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Time</span>
+                        <span id="complete-time" class="stat-value">0:00</span>
+                    </div>
+                </div>
+                <button id="next-level-btn" class="big-button">Next Level</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Win Screen -->
+    <div id="win-screen" class="screen hidden">
+        <div class="screen-content celebration-bg">
+            <div class="confetti-container" id="confetti"></div>
+            
+            <h1 class="win-title">🎉 You Did It! 🎉</h1>
+            <h2 class="win-subtitle">Bobaland Champion!</h2>
+            
+            <div class="final-stats">
+                <div class="stat-card">
+                    <span class="stat-icon">🧋</span>
+                    <span id="final-boba" class="stat-value">0</span>
+                    <span class="stat-label">Total Boba</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">⏱️</span>
+                    <span id="final-time" class="stat-value">0:00</span>
+                    <span class="stat-label">Total Time</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">💀</span>
+                    <span id="final-deaths" class="stat-value">0</span>
+                    <span class="stat-label">Falls</span>
+                </div>
+            </div>
+            
+            <div class="prize-token-section">
+                <h3>🎁 Your Prize Token</h3>
+                <p class="prize-instructions">Show this token to staff at Chunyang Boba to claim your prize!</p>
+                <div class="token-display">
+                    <textarea id="prize-token" readonly></textarea>
+                    <button id="copy-token-btn" class="copy-btn">📋 Copy Token</button>
+                </div>
+                <p class="token-expiry">Expires in <span id="expiry-time">30 minutes</span></p>
+            </div>
+            
+            <button id="play-again-btn" class="big-button">Play Again</button>
+        </div>
+    </div>
+    
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="screen hidden">
+        <div class="screen-content">
+            <h1 class="gameover-title">Oops!</h1>
+            <p class="gameover-message">You fell into the tea!</p>
+            <button id="retry-btn" class="big-button">Try Again</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="levels.js"></script>
+    <script src="audio.js"></script>
+    <script src="sprites.js"></script>
+    <script src="physics.js"></script>
+    <script src="particles.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

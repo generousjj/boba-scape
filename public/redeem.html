@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prize Redemption - Chunyang Boba</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            min-height: 100vh;
+            overflow: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .redemption-page {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--honey);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--honey);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .verification-form {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .verify-btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .result-section {
+            margin-top: 1.5rem;
+        }
+
+        .result-box {
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-box.valid {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            display: block;
+        }
+
+        .result-box.invalid {
+            background: linear-gradient(135deg, #F44336, #C62828);
+            display: block;
+        }
+
+        .result-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-message {
+            margin-bottom: 1rem;
+        }
+
+        .game-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .stats-label {
+            opacity: 0.8;
+        }
+
+        .stats-value {
+            font-weight: 600;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: var(--honey);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-top-color: var(--honey);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="redemption-page">
+        <div class="page-header">
+            <h1 class="page-title">🧋 Prize Redemption</h1>
+            <p class="page-subtitle">Chunyang Boba - Staff Portal</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-num" id="today-count">-</div>
+                <div class="stat-label">Today</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num" id="total-count">-</div>
+                <div class="stat-label">All Time</div>
+            </div>
+        </div>
+
+        <div class="redeem-container">
+            <div class="verification-form">
+                <label class="form-label" for="token-input">
+                    Enter Prize Token
+                </label>
+                <textarea id="token-input" class="redeem-input"
+                    placeholder="Paste the customer's prize token here..."></textarea>
+                <button id="verify-btn" class="big-button verify-btn">
+                    <span>🔍</span>
+                    <span>Verify & Redeem</span>
+                </button>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Verifying token...</p>
+            </div>
+
+            <div class="result-section" id="result-section" style="display: none;">
+                <div class="result-box" id="result-box">
+                    <div class="result-icon" id="result-icon"></div>
+                    <div class="result-title" id="result-title"></div>
+                    <div class="result-message" id="result-message"></div>
+                    <div class="game-stats-grid" id="game-stats" style="display: none;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="/" class="back-link">← Back to Game</a>
+    </div>
+
+    <script>
+        // Load stats on page load
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/stats');
+                const data = await response.json();
+                document.getElementById('today-count').textContent = data.todayRedemptions;
+                document.getElementById('total-count').textContent = data.totalRedemptions;
+            } catch (e) {
+                console.error('Failed to load stats:', e);
+            }
+        }
+
+        loadStats();
+
+        // Verify button click
+        document.getElementById('verify-btn').addEventListener('click', async () => {
+            const token = document.getElementById('token-input').value.trim();
+
+            if (!token) {
+                showResult(false, '❌', 'No Token', 'Please enter a token to verify.');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('loading').classList.add('active');
+            document.getElementById('result-section').style.display = 'none';
+
+            try {
+                const response = await fetch('/api/verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token })
+                });
+
+                const data = await response.json();
+
+                document.getElementById('loading').classList.remove('active');
+
+                if (data.valid) {
+                    showResult(
+                        true,
+                        '✅',
+                        'VALID TOKEN!',
+                        data.message,
+                        data.gameStats
+                    );
+                    // Refresh stats
+                    loadStats();
+                    // Clear input
+                    document.getElementById('token-input').value = '';
+                } else {
+                    showResult(
+                        false,
+                        '❌',
+                        'INVALID',
+                        data.error || 'Token could not be verified.'
+                    );
+                }
+            } catch (e) {
+                document.getElementById('loading').classList.remove('active');
+                showResult(false, '⚠️', 'Error', 'Could not connect to server.');
+            }
+        });
+
+        function showResult(valid, icon, title, message, stats = null) {
+            const section = document.getElementById('result-section');
+            const box = document.getElementById('result-box');
+            const statsGrid = document.getElementById('game-stats');
+
+            section.style.display = 'block';
+            box.className = 'result-box ' + (valid ? 'valid' : 'invalid');
+
+            document.getElementById('result-icon').textContent = icon;
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-message').textContent = message;
+
+            if (stats) {
+                statsGrid.style.display = 'block';
+                statsGrid.innerHTML = `
+                    <div class="stats-row">
+                        <span class="stats-label">Boba Collected:</span>
+                        <span class="stats-value">${stats.bobaCollected}</span>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stats-label">Levels:</span>
+                        <span class="stats-value">${stats.levelsCompleted}</span>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stats-label">Time:</span>
+                        <span class="stats-value">${stats.totalTime}</span>
+                    </div>
+                    <div class="stats-row">
+                        <span class="stats-label">Falls:</span>
+                        <span class="stats-value">${stats.deaths}</span>
+                    </div>
+                `;
+            } else {
+                statsGrid.style.display = 'none';
+            }
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('token-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                document.getElementById('verify-btn').click();
+            }
+        });
+    </script>
+</body>
+
+</html>
